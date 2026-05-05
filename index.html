@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Formatter Baris</title>
+<style>
+  body {
+    font-family: Arial;
+    background: #111;
+    color: #fff;
+    padding: 20px;
+  }
+  textarea, input {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: #00ff88;
+    cursor: pointer;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h2>Formatter Baris</h2>
+
+<label>Input</label>
+<textarea id="input" rows="10" placeholder="Tempel teks di sini..."></textarea>
+
+<label>Jumlah per Grup</label>
+<input type="number" id="groupSize" placeholder="Contoh: 2">
+
+<button onclick="process()">Proses</button>
+
+<label>Output</label>
+<textarea id="output" rows="10"></textarea>
+
+<script>
+function process() {
+  let input = document.getElementById("input").value;
+  let groupSize = parseInt(document.getElementById("groupSize").value);
+
+  if (!groupSize || groupSize <= 0) {
+    alert("Masukkan angka yang valid!");
+    return;
+  }
+
+  // Pisah baris & hapus yang kosong
+  let lines = input.split('\n').map(l => l.trim()).filter(l => l !== "");
+
+  let result = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    result.push(lines[i]);
+
+    // setiap N baris, kasih baris kosong (kecuali terakhir)
+    if ((i + 1) % groupSize === 0 && i !== lines.length - 1) {
+      result.push("");
+    }
+  }
+
+  document.getElementById("output").value = result.join("\n");
+}
+</script>
+
+</body>
+</html>
